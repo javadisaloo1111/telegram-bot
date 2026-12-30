@@ -1,0 +1,25 @@
+[project]
+name = "persian-booking-bot"
+version = "1.0.0"
+description = "Multi-tenant Persian Telegram appointment & booking SaaS"
+requires-python = ">=3.11"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+exclude = ["migrations/versions", ".venv"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM", "C4"]
+ignore = ["E501"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+pythonpath = ["."]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+filterwarnings = ["ignore::DeprecationWarning"]
+
+[tool.alembic]
+script_location = "app/migrations"
+prepend_sys_path = "."
